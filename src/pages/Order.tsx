@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { trackInitiateCheckout } from "@/lib/fbq";
+import { supabase } from '@/integrations/supabase/client';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -12,6 +15,16 @@ import { loadStripe } from '@stripe/stripe-js';
 import { supabase } from '@/integrations/supabase/client';
 
 const Order = () => {
+  // fire initiate checkout event ONCE when user lands on page
+  useEffect(() => {
+    trackInitiateCheckout({
+      value: calculateTotal(),
+      currency: "USD",
+      content_ids: ["ge-kit"],
+      content_type: "product",
+    });
+  }, []);
+  
   const [selectedQuantity, setSelectedQuantity] = useState(3);
   const [selectedColor, setSelectedColor] = useState('pink');
   const [premiumStencils, setPremiumStencils] = useState(false);
