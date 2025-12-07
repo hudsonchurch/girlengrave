@@ -145,12 +145,20 @@ const Index = () => {
               Finally, a way to make everything you own uniquely, permanently, beautifully <span className="font-semibold text-purple-600">YOURS</span>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Link to="/order">
-                <Button className="btn-primary text-lg px-8 py-4">
-                  Get Your GirlEngrave Kit Now
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
+              <Link
+  to="/order"
+  onClick={() =>
+    trackLead({
+      content_name: "Hero CTA",
+      content_category: "homepage",
+    })
+  }
+>
+  <Button className="btn-primary text-lg px-8 py-4">
+    Get Your GirlEngrave Kit Now
+    <ArrowRight className="ml-2 h-5 w-5" />
+  </Button>
+</Link>
               <div className="text-center">
                 <p className="text-sm text-red-600 font-semibold">🎄 Christmas Sale - $49 (Normally $82)</p>
                 <p className="text-xs text-orange-600 font-semibold mt-1">⚠️ Risk of selling out - Limited stock remaining!</p>
