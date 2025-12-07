@@ -5,20 +5,13 @@ declare global {
   }
 }
 
-<<<<<<< HEAD
 // Safe wrapper around window.fbq
-=======
->>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
 export function fbq(...args: any[]) {
   if (typeof window !== "undefined" && typeof window.fbq === "function") {
     window.fbq(...args);
   } else {
     if (import.meta.env.DEV) {
-<<<<<<< HEAD
       console.debug("[fbq] Pixel not ready", args);
-=======
-      console.debug("[fbq] Pixel not ready yet", args);
->>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
     }
   }
 }
@@ -49,11 +42,7 @@ export function trackPurchase(data: {
   currency: string;
   content_ids?: string[];
   content_type?: string;
-<<<<<<< HEAD
   event_id?: string; // optional for dedupe with CAPI
-=======
-  event_id?: string;
->>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
 }) {
   const { event_id, ...rest } = data;
   if (event_id) {
@@ -61,8 +50,4 @@ export function trackPurchase(data: {
   } else {
     fbq("track", "Purchase", rest);
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365

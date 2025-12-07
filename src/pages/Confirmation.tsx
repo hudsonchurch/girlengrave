@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Heart, Star } from 'lucide-react';
-<<<<<<< HEAD
 import { trackPurchase } from '@/lib/fbq';
 
 const Confirmation = () => {
@@ -15,10 +14,6 @@ const Confirmation = () => {
     });
   }, []);
 
-=======
-
-const Confirmation = () => {
->>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
