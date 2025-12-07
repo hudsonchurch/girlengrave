@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+=======
+import { useEffect } from "react";
+import { trackInitiateCheckout } from "@/lib/fbq";
+import { supabase } from '@/integrations/supabase/client';
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -10,14 +16,32 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Shield, Truck, Clock, CheckCircle, CreditCard, Lock, Star, AlertTriangle, X } from 'lucide-react';
 import { loadStripe } from '@stripe/stripe-js';
 import { supabase } from '@/integrations/supabase/client';
+<<<<<<< HEAD
 import { trackInitiateCheckout, trackAddPaymentInfo } from '@/lib/fbq';
 const Order = () => {
+=======
+
+const Order = () => {
+  // fire initiate checkout event ONCE when user lands on page
+  useEffect(() => {
+    trackInitiateCheckout({
+      value: calculateTotal(),
+      currency: "USD",
+      content_ids: ["ge-kit"],
+      content_type: "product",
+    });
+  }, []);
+  
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   const [selectedQuantity, setSelectedQuantity] = useState(3);
   const [selectedColor, setSelectedColor] = useState('pink');
   const [premiumStencils, setPremiumStencils] = useState(false);
   const [expressShipping, setExpressShipping] = useState(false);
   const [shippingProtection, setShippingProtection] = useState(false);
+<<<<<<< HEAD
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -46,6 +70,7 @@ const Order = () => {
   const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY || 'pk_live_51SYZZl9o2qT14nScDd0Vu7zQcJG2SCeWYhOkOFfXGs8OxBioSP4v0QoBRDF4JzXprx1nZlyy7rDAOXnbLQiz9kNd00U5TRDGDc';
   const stripePromise = loadStripe(stripePublicKey);
 
+<<<<<<< HEAD
   // Product images for gallery
   const productImages = [{
     src: "./images/Gemini_Generated_Image_xwyg5oxwyg5oxwyg.png",
@@ -80,6 +105,8 @@ const Order = () => {
     });
   }, []);
 
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   // Scroll to top on page load
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -88,6 +115,7 @@ const Order = () => {
   // Christmas countdown timer
   useEffect(() => {
     const christmas = new Date('2025-12-25T23:59:59').getTime();
+<<<<<<< HEAD
     const timer = setInterval(() => {
       const now = new Date().getTime();
       const distance = christmas - now;
@@ -100,6 +128,23 @@ const Order = () => {
         });
       }
     }, 1000);
+=======
+    
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = christmas - now;
+      
+      if (distance > 0) {
+        setTimeLeft({
+          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((distance % (1000 * 60)) / 1000)
+        });
+      }
+    }, 1000);
+    
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
     return () => clearInterval(timer);
   }, []);
 
@@ -110,6 +155,10 @@ const Order = () => {
         if (prev.minutes === 0 && prev.seconds === 0) {
           return prev;
         }
+<<<<<<< HEAD
+=======
+        
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
         if (prev.seconds === 0) {
           return {
             minutes: prev.minutes - 1,
@@ -123,6 +172,7 @@ const Order = () => {
         }
       });
     }, 1000);
+<<<<<<< HEAD
     return () => clearInterval(cartTimer);
   }, []);
   const colorOptions = [{
@@ -176,30 +226,77 @@ const Order = () => {
     if (shippingProtection) total += 5;
     return total;
   };
+=======
+    
+    return () => clearInterval(cartTimer);
+  }, []);
+
+  const colorOptions = [
+    { name: 'pink', color: 'bg-pink-400', label: 'Pink', available: true },
+    { name: 'red', color: 'bg-red-400', label: 'Red', available: false },
+    { name: 'silver', color: 'bg-gray-300', label: 'Silver', available: false }
+  ];
+
+  const quantityOptions = [
+    { qty: 1, price: 49, total: 49, savings: 0, label: "Perfect for trying it out" },
+    { qty: 2, price: 45, total: 90, savings: 8, label: "Great for you + a friend" },
+    { qty: 3, price: 42, total: 126, savings: 21, label: "MOST POPULAR", popular: true },
+    { qty: 4, price: 39, total: 156, savings: 40, label: "BEST VALUE", bestValue: true }
+  ];
+
+  const calculateTotal = () => {
+    const selectedOption = quantityOptions.find(opt => opt.qty === selectedQuantity);
+    let total = selectedOption?.total || 0;
+    
+    if (premiumStencils) total += 12;
+    if (expressShipping) total += 9.95;
+    if (shippingProtection) total += 5;
+    
+    return total;
+  };
+
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   const calculateSavings = () => {
     const selectedOption = quantityOptions.find(opt => opt.qty === selectedQuantity);
     return selectedOption?.savings || 0;
   };
+<<<<<<< HEAD
   const handleFormChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
     }));
   };
+=======
+
+  const handleFormChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   const handleStripeCheckout = async () => {
     // Validate required fields
     if (!formData.email || !formData.firstName || !formData.lastName || !formData.address || !formData.city || !formData.state || !formData.zip) {
       alert('Please fill in all required fields');
       return;
     }
+<<<<<<< HEAD
     console.log('Starting checkout process...');
     console.log('Stripe public key:', stripePublicKey);
     setIsLoading(true);
+=======
+
+    console.log('Starting checkout process...');
+    console.log('Stripe public key:', stripePublicKey);
+    setIsLoading(true);
+
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
     try {
       // Call Supabase Edge Function to create Stripe checkout session
       console.log('Calling edge function with data:', {
         quantity: selectedQuantity,
         selectedColor,
+<<<<<<< HEAD
         addOns: {
           premiumStencils,
           expressShipping,
@@ -211,6 +308,13 @@ const Order = () => {
         data,
         error
       } = await supabase.functions.invoke('dynamic_stripe_checkout_20241128_221000', {
+=======
+        addOns: { premiumStencils, expressShipping, shippingProtection },
+        orderType: 'main'
+      });
+      
+      const { data, error } = await supabase.functions.invoke('dynamic_stripe_checkout_20241128_221000', {
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
         body: {
           quantity: selectedQuantity,
           selectedColor,
@@ -236,15 +340,22 @@ const Order = () => {
           orderType: 'main'
         }
       });
+<<<<<<< HEAD
       console.log('Edge function response:', {
         data,
         error
       });
+=======
+
+      console.log('Edge function response:', { data, error });
+
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
       if (error) {
         console.error('Error creating checkout session:', error);
         alert(`Error creating checkout session: ${error.message || 'Please try again.'}`);
         return;
       }
+<<<<<<< HEAD
       if (data?.url) {
         console.log('Redirecting to Stripe:', data.url);
         
@@ -256,6 +367,11 @@ const Order = () => {
           content_type: "product",
         });
         
+=======
+
+      if (data?.url) {
+        console.log('Redirecting to Stripe:', data.url);
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
         // Redirect to Stripe Checkout
         window.location.href = data.url;
       } else {
@@ -269,7 +385,13 @@ const Order = () => {
       setIsLoading(false);
     }
   };
+<<<<<<< HEAD
   return <div className="min-h-screen bg-white">
+=======
+
+  return (
+    <div className="min-h-screen bg-white">
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
       {/* Christmas Sale Timer */}
       <div className="bg-gradient-to-r from-red-600 to-pink-600 text-white py-2 px-4 text-center">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm">
@@ -293,11 +415,19 @@ const Order = () => {
 
       {/* Header */}
       <header className="border-b border-gray-200 py-4">
+<<<<<<< HEAD
         <div className="container mx-auto px-2 sm:px-4 flex justify-between items-center max-w-7xl">
           <h1 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
             GirlEngrave
           </h1>
           <div className="text-xs sm:text-sm text-gray-600">
+=======
+        <div className="container mx-auto px-4 flex justify-between items-center">
+          <h1 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">
+            GirlEngrave
+          </h1>
+          <div className="text-sm text-gray-600">
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
             Step 2 of 3: Complete Your Order
           </div>
         </div>
@@ -305,8 +435,13 @@ const Order = () => {
 
       {/* Cart Timer & Urgency */}
       <div className="bg-yellow-50 border-b border-yellow-200 py-3">
+<<<<<<< HEAD
         <div className="container mx-auto px-2 sm:px-4 max-w-7xl">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm">
+=======
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm">
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
             <div className="flex items-center gap-2 text-orange-600">
               <Clock className="w-4 h-4" />
               <span className="font-semibold">⚡ We're holding your cart for:</span>
@@ -322,6 +457,7 @@ const Order = () => {
         </div>
       </div>
 
+<<<<<<< HEAD
       <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
           {/* Main Order Section */}
@@ -361,6 +497,23 @@ const Order = () => {
                         </button>
                       ))}
                     </div>
+=======
+      <div className="container mx-auto px-4 py-8">
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Main Order Section */}
+          <div className="lg:col-span-2 space-y-8">
+            
+            {/* Product Summary */}
+            <Card className="border-2">
+              <CardContent className="p-6">
+                <div className="flex flex-col md:flex-row gap-6">
+                  <div className="md:w-1/3">
+                    <img 
+                      src="/images/engraving_kit_3.jpeg" 
+                      alt="GirlEngrave Kit"
+                      className="w-full rounded-lg"
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   </div>
                   <div className="md:w-2/3">
                     <h2 className="text-2xl font-bold mb-2">GirlEngrave Complete Kit</h2>
@@ -374,6 +527,7 @@ const Order = () => {
                     <div className="mb-4">
                       <Label className="text-sm font-semibold mb-2 block">Choose Your Color:</Label>
                       <div className="flex gap-3">
+<<<<<<< HEAD
                         {colorOptions.map(option => <button key={option.name} onClick={() => option.available && setSelectedColor(option.name)} disabled={!option.available} className={`relative flex flex-col items-center gap-1 p-2 rounded border-2 transition-all ${!option.available ? 'border-gray-300 bg-gray-100 cursor-not-allowed opacity-60' : selectedColor === option.name ? 'border-purple-400 bg-purple-50' : 'border-gray-200 hover:border-purple-200'}`}>
                             <div className={`w-8 h-8 rounded-full ${option.color} border border-white shadow`}></div>
                             <span className="text-xs">{option.label}</span>
@@ -382,6 +536,33 @@ const Order = () => {
                               </div>}
                             {!option.available && <span className="text-xs text-red-600 font-semibold">SOLD OUT</span>}
                           </button>)}
+=======
+                        {colorOptions.map((option) => (
+                          <button
+                            key={option.name}
+                            onClick={() => option.available && setSelectedColor(option.name)}
+                            disabled={!option.available}
+                            className={`relative flex flex-col items-center gap-1 p-2 rounded border-2 transition-all ${
+                              !option.available 
+                                ? 'border-gray-300 bg-gray-100 cursor-not-allowed opacity-60'
+                                : selectedColor === option.name 
+                                ? 'border-purple-400 bg-purple-50' 
+                                : 'border-gray-200 hover:border-purple-200'
+                            }`}
+                          >
+                            <div className={`w-8 h-8 rounded-full ${option.color} border border-white shadow`}></div>
+                            <span className="text-xs">{option.label}</span>
+                            {!option.available && (
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <X className="w-6 h-6 text-red-500" />
+                              </div>
+                            )}
+                            {!option.available && (
+                              <span className="text-xs text-red-600 font-semibold">SOLD OUT</span>
+                            )}
+                          </button>
+                        ))}
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                       </div>
                     </div>
 
@@ -406,8 +587,13 @@ const Order = () => {
                           <span>Beginner's Guide</span>
                         </div>
                         <div className="flex items-center gap-2">
+<<<<<<< HEAD
                           
                           
+=======
+                          <CheckCircle className="w-4 h-4 text-green-500" />
+                          <span>Community Access</span>
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                         </div>
                       </div>
                     </div>
@@ -416,6 +602,7 @@ const Order = () => {
               </CardContent>
             </Card>
 
+<<<<<<< HEAD
 
             {/* Quantity Breaks */}
             <Card className="border-2 bg-yellow-50">
@@ -430,14 +617,57 @@ const Order = () => {
                             <div className="font-semibold">
                               {option.qty} Kit{option.qty > 1 ? 's' : ''} - ${option.price} each = ${option.total} total
                               {option.savings > 0 && <span className="text-green-600 ml-2">(SAVE ${option.savings}!)</span>}
+=======
+            {/* Quantity Breaks */}
+            <Card className="border-2 bg-yellow-50">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold mb-4 text-center">Buy More, Save More 🎁</h3>
+                <div className="space-y-3">
+                  {quantityOptions.map((option) => (
+                    <div
+                      key={option.qty}
+                      className={`relative border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                        selectedQuantity === option.qty
+                          ? 'border-purple-400 bg-purple-50'
+                          : 'border-gray-200 hover:border-purple-200 bg-white'
+                      }`}
+                      onClick={() => setSelectedQuantity(option.qty)}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <input
+                            type="radio"
+                            checked={selectedQuantity === option.qty}
+                            onChange={() => setSelectedQuantity(option.qty)}
+                            className="w-4 h-4"
+                          />
+                          <div>
+                            <div className="font-semibold">
+                              {option.qty} Kit{option.qty > 1 ? 's' : ''} - ${option.price} each = ${option.total} total
+                              {option.savings > 0 && (
+                                <span className="text-green-600 ml-2">(SAVE ${option.savings}!)</span>
+                              )}
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                             </div>
                             <div className="text-sm text-gray-600">{option.label}</div>
                           </div>
                         </div>
+<<<<<<< HEAD
                         {option.popular && <Badge className="bg-orange-100 text-orange-700">MOST POPULAR</Badge>}
                         {option.bestValue && <Badge className="bg-green-100 text-green-700">BEST VALUE</Badge>}
                       </div>
                     </div>)}
+=======
+                        {option.popular && (
+                          <Badge className="bg-orange-100 text-orange-700">MOST POPULAR</Badge>
+                        )}
+                        {option.bestValue && (
+                          <Badge className="bg-green-100 text-green-700">BEST VALUE</Badge>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                 </div>
                 <p className="text-sm text-gray-600 mt-4 text-center">
                   💡 Smart move: Most customers buy 3 kits - one for themselves and two for gifts!
@@ -453,7 +683,15 @@ const Order = () => {
               <Card className="border-2">
                 <CardContent className="p-4">
                   <div className="flex items-start gap-4">
+<<<<<<< HEAD
                     <Checkbox checked={premiumStencils} onCheckedChange={setPremiumStencils} className="mt-1" />
+=======
+                    <Checkbox
+                      checked={premiumStencils}
+                      onCheckedChange={setPremiumStencils}
+                      className="mt-1"
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <h4 className="font-semibold">YES! Add the Premium Stencil Collection (+$12)</h4>
@@ -475,7 +713,15 @@ const Order = () => {
               <Card className="border-2">
                 <CardContent className="p-4">
                   <div className="flex items-start gap-4">
+<<<<<<< HEAD
                     <Checkbox checked={expressShipping} onCheckedChange={setExpressShipping} className="mt-1" />
+=======
+                    <Checkbox
+                      checked={expressShipping}
+                      onCheckedChange={setExpressShipping}
+                      className="mt-1"
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <Truck className="w-5 h-5 text-blue-500" />
@@ -493,7 +739,15 @@ const Order = () => {
               <Card className="border-2">
                 <CardContent className="p-4">
                   <div className="flex items-start gap-4">
+<<<<<<< HEAD
                     <Checkbox checked={shippingProtection} onCheckedChange={setShippingProtection} className="mt-1" />
+=======
+                    <Checkbox
+                      checked={shippingProtection}
+                      onCheckedChange={setShippingProtection}
+                      className="mt-1"
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
                         <Shield className="w-5 h-5 text-green-500" />
@@ -510,6 +764,7 @@ const Order = () => {
 
             {/* Customer Information */}
             <Card className="border-2">
+<<<<<<< HEAD
               <CardContent className="p-3 sm:p-6">
                 <h3 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6">Where Should We Ship Your Kit?</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -528,6 +783,51 @@ const Order = () => {
                   <div>
                     <Label htmlFor="lastName">Last Name*</Label>
                     <Input id="lastName" placeholder="Last name" value={formData.lastName} onChange={e => handleFormChange('lastName', e.target.value)} required />
+=======
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold mb-6">Where Should We Ship Your Kit?</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="email">Email Address*</Label>
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      placeholder="your@email.com" 
+                      value={formData.email}
+                      onChange={(e) => handleFormChange('email', e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="phone">Phone Number</Label>
+                    <Input 
+                      id="phone" 
+                      type="tel" 
+                      placeholder="(555) 123-4567" 
+                      value={formData.phone}
+                      onChange={(e) => handleFormChange('phone', e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="firstName">First Name*</Label>
+                    <Input 
+                      id="firstName" 
+                      placeholder="First name" 
+                      value={formData.firstName}
+                      onChange={(e) => handleFormChange('firstName', e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="lastName">Last Name*</Label>
+                    <Input 
+                      id="lastName" 
+                      placeholder="Last name" 
+                      value={formData.lastName}
+                      onChange={(e) => handleFormChange('lastName', e.target.value)}
+                      required
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   </div>
                 </div>
 
@@ -535,20 +835,53 @@ const Order = () => {
                 <div className="space-y-4">
                   <div>
                     <Label htmlFor="address">Street Address*</Label>
+<<<<<<< HEAD
                     <Input id="address" placeholder="123 Main Street" value={formData.address} onChange={e => handleFormChange('address', e.target.value)} required />
                   </div>
                   <div>
                     <Label htmlFor="apt">Apt/Suite</Label>
                     <Input id="apt" placeholder="Apt 4B (optional)" value={formData.apt} onChange={e => handleFormChange('apt', e.target.value)} />
+=======
+                    <Input 
+                      id="address" 
+                      placeholder="123 Main Street" 
+                      value={formData.address}
+                      onChange={(e) => handleFormChange('address', e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="apt">Apt/Suite</Label>
+                    <Input 
+                      id="apt" 
+                      placeholder="Apt 4B (optional)" 
+                      value={formData.apt}
+                      onChange={(e) => handleFormChange('apt', e.target.value)}
+                    />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div>
                       <Label htmlFor="city">City*</Label>
+<<<<<<< HEAD
                       <Input id="city" placeholder="City" value={formData.city} onChange={e => handleFormChange('city', e.target.value)} required />
                     </div>
                     <div>
                       <Label htmlFor="state">State*</Label>
                       <Select value={formData.state} onValueChange={value => handleFormChange('state', value)}>
+=======
+                      <Input 
+                        id="city" 
+                        placeholder="City" 
+                        value={formData.city}
+                        onChange={(e) => handleFormChange('city', e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="state">State*</Label>
+                      <Select value={formData.state} onValueChange={(value) => handleFormChange('state', value)}>
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                         <SelectTrigger>
                           <SelectValue placeholder="State" />
                         </SelectTrigger>
@@ -608,7 +941,17 @@ const Order = () => {
                     </div>
                     <div>
                       <Label htmlFor="zip">Zip Code*</Label>
+<<<<<<< HEAD
                       <Input id="zip" placeholder="12345" value={formData.zip} onChange={e => handleFormChange('zip', e.target.value)} required />
+=======
+                      <Input 
+                        id="zip" 
+                        placeholder="12345" 
+                        value={formData.zip}
+                        onChange={(e) => handleFormChange('zip', e.target.value)}
+                        required
+                      />
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                     </div>
                   </div>
                 </div>
@@ -617,8 +960,13 @@ const Order = () => {
 
             {/* Payment Section */}
             <Card className="border-2">
+<<<<<<< HEAD
               <CardContent className="p-3 sm:p-6">
                 <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Payment Information</h3>
+=======
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold mb-4">Payment Information</h3>
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                 
                 {/* Security Badges */}
                 <div className="flex items-center gap-4 mb-6 text-sm text-gray-600">
@@ -658,9 +1006,15 @@ const Order = () => {
 
           {/* Order Summary - Sticky */}
           <div className="lg:col-span-1">
+<<<<<<< HEAD
             <Card className="border-2 lg:sticky lg:top-4">
               <CardContent className="p-3 sm:p-6">
                 <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Your Order</h3>
+=======
+            <Card className="border-2 sticky top-4">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold mb-4">Your Order</h3>
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                 
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between">
@@ -668,6 +1022,7 @@ const Order = () => {
                     <span>${quantityOptions.find(opt => opt.qty === selectedQuantity)?.total}</span>
                   </div>
                   
+<<<<<<< HEAD
                   {premiumStencils && <div className="flex justify-between">
                       <span>Premium Stencils</span>
                       <span>$12</span>
@@ -682,6 +1037,28 @@ const Order = () => {
                       <span>Shipping Protection</span>
                       <span>$5</span>
                     </div>}
+=======
+                  {premiumStencils && (
+                    <div className="flex justify-between">
+                      <span>Premium Stencils</span>
+                      <span>$12</span>
+                    </div>
+                  )}
+                  
+                  {expressShipping && (
+                    <div className="flex justify-between">
+                      <span>Express Shipping</span>
+                      <span>$9.95</span>
+                    </div>
+                  )}
+                  
+                  {shippingProtection && (
+                    <div className="flex justify-between">
+                      <span>Shipping Protection</span>
+                      <span>$5</span>
+                    </div>
+                  )}
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   
                   <div className="border-t pt-3">
                     <div className="flex justify-between">
@@ -703,14 +1080,30 @@ const Order = () => {
                       <span>TOTAL TODAY:</span>
                       <span className="text-red-600">${calculateTotal()}</span>
                     </div>
+<<<<<<< HEAD
                     {calculateSavings() > 0 && <div className="text-center text-green-600 font-semibold">
                         You Save ${calculateSavings()}!
                       </div>}
+=======
+                    {calculateSavings() > 0 && (
+                      <div className="text-center text-green-600 font-semibold">
+                        You Save ${calculateSavings()}!
+                      </div>
+                    )}
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   </div>
                 </div>
 
                 <div className="mt-6">
+<<<<<<< HEAD
                   <Button onClick={handleStripeCheckout} disabled={isLoading} className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 text-lg disabled:opacity-50">
+=======
+                  <Button 
+                    onClick={handleStripeCheckout}
+                    disabled={isLoading}
+                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-4 text-lg disabled:opacity-50"
+                  >
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                     {isLoading ? 'Processing...' : 'Complete My Order →'}
                   </Button>
                   
@@ -790,6 +1183,13 @@ const Order = () => {
           </Accordion>
         </div>
       </div>
+<<<<<<< HEAD
     </div>;
 };
+=======
+    </div>
+  );
+};
+
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
 export default Order;

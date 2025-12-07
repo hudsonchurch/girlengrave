@@ -5,7 +5,10 @@ import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Star, Heart, Shield, Users, Sparkles, CheckCircle, ArrowRight, Quote, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
+<<<<<<< HEAD
 import { trackLead } from '@/lib/fbq';
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
 
 const Index = () => {
   const [selectedColor, setSelectedColor] = useState('pink');
@@ -49,6 +52,7 @@ const Index = () => {
   ];
 
   const versatilityItems = [
+<<<<<<< HEAD
     { title: "Water Bottles", description: "Your name + fav emoji = hydration goals", image: "./images/waterbottels.png" },
     { title: "Phone Cases", description: "Match your aesthetic perfectly", image: "./images/phone case.png" },
     { title: "Jewelry", description: "Bracelets with your initials or BFF names", image: "./images/jewlery.png" },
@@ -63,6 +67,21 @@ const Index = () => {
     { title: "Pet Collars", description: "Even Fluffy gets the custom treatment", image: "./images/pet collers.png" },
     { title: "Flower Vases", description: "Personalized home decor with names", image: "./images/flower vase with names.png" },
     { title: "Cutting Boards", description: "Special gifts like Grandma's cutting board", image: "./images/grandmas cutting board.png" }
+=======
+    { title: "Water Bottles", description: "Your name + fav emoji = hydration goals", image: "/images/engraved_items_1.jpeg" },
+    { title: "Phone Cases", description: "Match your aesthetic perfectly", image: "/images/engraved_items_2.jpeg" },
+    { title: "Jewelry", description: "Bracelets with your initials or BFF names", image: "/images/engraved_items_3.jpeg" },
+    { title: "Skateboards", description: "Make your board 100% YOU", image: "/images/girl_engraving_1.jpeg" },
+    { title: "School Supplies", description: "Pencil cases, rulers, scissors—nobody steals them now", image: "/images/engraved_items_4.jpeg" },
+    { title: "Keychains", description: "Custom gifts that actually mean something", image: "/images/engraving_kit_1.jpeg" },
+    { title: "Picture Frames", description: "Turn photos into keepsakes", image: "/images/engraved_items_1.jpeg" },
+    { title: "Mirrors", description: "Quote inspo right where you need it", image: "/images/engraved_items_2.jpeg" },
+    { title: "Sunglasses", description: "Personalize everything you wear", image: "/images/engraved_items_3.jpeg" },
+    { title: "Notebooks", description: "Journal covers that tell your story", image: "/images/engraved_items_4.jpeg" },
+    { title: "Gift Tags", description: "Handmade touches for presents", image: "/images/engraving_kit_2.jpeg" },
+    { title: "Pet Collars", description: "Even Fluffy gets the custom treatment", image: "/images/engraving_kit_3.jpeg" },
+    { title: "Room Decor", description: "Wooden signs, mason jars, plant pots—all YOURS", image: "/images/girl_engraving_1.jpeg" }
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   ];
 
   const testimonials = [
@@ -147,6 +166,7 @@ const Index = () => {
               Finally, a way to make everything you own uniquely, permanently, beautifully <span className="font-semibold text-purple-600">YOURS</span>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+<<<<<<< HEAD
               <Link 
                 to="/order"
                 onClick={() =>
@@ -161,6 +181,22 @@ const Index = () => {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
+=======
+              <Link
+  to="/order"
+  onClick={() =>
+    trackLead({
+      content_name: "Hero CTA",
+      content_category: "homepage",
+    })
+  }
+>
+  <Button className="btn-primary text-lg px-8 py-4">
+    Get Your GirlEngrave Kit Now
+    <ArrowRight className="ml-2 h-5 w-5" />
+  </Button>
+</Link>
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
               <div className="text-center">
                 <p className="text-sm text-red-600 font-semibold">🎄 Christmas Sale - $49 (Normally $82)</p>
                 <p className="text-xs text-orange-600 font-semibold mt-1">⚠️ Risk of selling out - Limited stock remaining!</p>
@@ -188,7 +224,10 @@ const Index = () => {
         </div>
       </section>
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
       {/* Problem/Solution Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
@@ -274,6 +313,7 @@ const Index = () => {
             ))}
           </div>
           <div className="text-center mt-12">
+<<<<<<< HEAD
             <Link 
               to="/order"
               onClick={() =>
@@ -283,6 +323,9 @@ const Index = () => {
                 })
               }
             >
+=======
+            <Link to="/order">
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
               <Button className="btn-primary">
                 Get Your GirlEngrave Kit & Start Creating
               </Button>
@@ -448,8 +491,11 @@ const Index = () => {
         </div>
       </section>
 
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
       {/* Founder Story */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
@@ -460,7 +506,11 @@ const Index = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="order-2 md:order-1">
                 <img 
+<<<<<<< HEAD
                   src="./images/ava image.png"
+=======
+                  src="/images/founder_ava_20251128_200359.png" 
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
                   alt="Ava, founder of GirlEngrave"
                   className="w-full rounded-2xl shadow-lg"
                 />

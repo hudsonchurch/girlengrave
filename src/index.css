@@ -163,6 +163,7 @@
     margin-bottom: 1.5rem;
   }
   
+<<<<<<< HEAD
   /* Mobile Layout Fixes */
   @media (max-width: 640px) {
     .container {
@@ -204,6 +205,8 @@
     }
   }
   
+=======
+>>>>>>> 2cb52c2dad64e6e43be47c94661e877bbb927365
   .sparkle-animation {
     animation: sparkle 2s ease-in-out infinite;
   }
