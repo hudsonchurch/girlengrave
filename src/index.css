@@ -186,6 +186,44 @@
     }
   }
   
+  /* Stripe Elements Mobile Optimization */
+  @media (max-width: 640px) {
+    /* Express checkout buttons full width on mobile */
+    .express-checkout {
+      padding: 16px;
+    }
+    
+    /* Stack express checkout buttons vertically on mobile */
+    .ExpressCheckoutElement {
+      --p-space-200: 8px;
+    }
+    
+    /* Ensure payment elements are touch-friendly */
+    .StripeElement {
+      padding: 12px;
+      font-size: 16px;
+    }
+    
+    /* Payment button styling */
+    .payment-button {
+      min-height: 48px;
+      font-size: 16px;
+    }
+    
+    /* Bigger checkboxes for order bumps */
+    .order-bump-checkbox {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  
+  /* Desktop express checkout styling */
+  @media (min-width: 641px) {
+    .express-checkout {
+      padding: 20px;
+    }
+  }
+  
   /* Mobile Image Gallery Improvements */
   .scrollbar-hide {
     -ms-overflow-style: none;

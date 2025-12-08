@@ -6,7 +6,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Star, Heart, Shield, Users, Sparkles, CheckCircle, ArrowRight, Quote, Clock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { trackLead } from '@/lib/fbq';
-
 const Index = () => {
   const [selectedColor, setSelectedColor] = useState('pink');
   const [timeLeft, setTimeLeft] = useState({
@@ -24,83 +23,144 @@ const Index = () => {
   // Christmas countdown timer
   useEffect(() => {
     const christmas = new Date('2025-12-25T23:59:59').getTime();
-    
     const timer = setInterval(() => {
       const now = new Date().getTime();
       const distance = christmas - now;
-      
       if (distance > 0) {
         setTimeLeft({
           days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000)
+          hours: Math.floor(distance % (1000 * 60 * 60 * 24) / (1000 * 60 * 60)),
+          minutes: Math.floor(distance % (1000 * 60 * 60) / (1000 * 60)),
+          seconds: Math.floor(distance % (1000 * 60) / 1000)
         });
       }
     }, 1000);
-    
     return () => clearInterval(timer);
   }, []);
-
-  const colorOptions = [
-    { name: 'pink', color: 'bg-pink-400', label: 'Pink' },
-    { name: 'red', color: 'bg-red-400', label: 'Red' },
-    { name: 'silver', color: 'bg-gray-300', label: 'Silver' }
-  ];
-
-  const versatilityItems = [
-    { title: "Water Bottles", description: "Your name + fav emoji = hydration goals", image: "./images/waterbottels.png" },
-    { title: "Phone Cases", description: "Match your aesthetic perfectly", image: "./images/phone case.png" },
-    { title: "Jewelry", description: "Bracelets with your initials or BFF names", image: "./images/jewlery.png" },
-    { title: "Skateboards", description: "Make your board 100% YOU", image: "./images/skateboard.png" },
-    { title: "School Supplies", description: "Pencil cases, rulers, scissors—nobody steals them now", image: "./images/school supplies.png" },
-    { title: "Name Tags", description: "Custom gifts that actually mean something", image: "./images/nametags.png" },
-    { title: "Picture Frames", description: "Turn photos into keepsakes", image: "./images/picture frames.png" },
-    { title: "Mirrors", description: "Quote inspo right where you need it", image: "./images/mirror.png" },
-    { title: "Sunglasses", description: "Personalize everything you wear", image: "./images/sunglasses.png" },
-    { title: "Notebooks", description: "Journal covers that tell your story", image: "./images/notebook.png" },
-    { title: "Pet Names", description: "Animal names and pet accessories", image: "./images/animal names.png" },
-    { title: "Pet Collars", description: "Even Fluffy gets the custom treatment", image: "./images/pet collers.png" },
-    { title: "Flower Vases", description: "Personalized home decor with names", image: "./images/flower vase with names.png" },
-    { title: "Cutting Boards", description: "Special gifts like Grandma's cutting board", image: "./images/grandmas cutting board.png" }
-  ];
-
-  const testimonials = [
-    { name: "Mia, 13", text: "So aesthetic!", image: "/images/girl_engraving_1.jpeg" },
-    { name: "Zara, 10", text: "Finally, a tool made for ME", image: "/images/engraved_items_1.jpeg" },
-    { name: "Lily, 14", text: "My friends are so jealous lol", image: "/images/engraved_items_2.jpeg" },
-    { name: "Ava, 12", text: "Best birthday gift ever!", image: "/images/engraved_items_3.jpeg" }
-  ];
-
-  const faqItems = [
-    {
-      question: "Is it really safe for me to use?",
-      answer: "Yes! GirlEngrave has a safety-lock motor that cuts power if you press too hard. It's certified safe for ages 8+ with adult supervision. If you're still worried, you can always use safety glasses for extra peace of mind."
-    },
-    {
-      question: "What if I mess up?",
-      answer: "That's what the stencils are for! Plus, our beginner's guide walks you through every step. And the best part? You can always practice on old jars or scrap materials first."
-    },
-    {
-      question: "Can't I just use stickers or markers?",
-      answer: "You could—but they fade and peel. Engraving is PERMANENT. It won't wash off, peel away, or disappoint you. It's the real deal."
-    },
-    {
-      question: "What if I get bored?",
-      answer: "That's what the community is for! Every month, we drop new design challenges, stencil packs, and project ideas. Plus, you'll connect with other creators for endless inspo."
-    },
-    {
-      question: "Is this just for jewelry and water bottles?",
-      answer: "Nope! You can engrave on metal, wood, glass, plastic, leather—pretty much anything. Phone cases, skateboards, sunglasses, room decor... if you own it, you can engrave it."
-    },
-    {
-      question: "Do I need to buy anything else?",
-      answer: "Nope! Everything you need is in the kit. The pen is rechargeable (USB-C cable included), and you get 20+ bits, stencils, and a guide."
-    }
-  ];
-
-  return (
-    <div className="min-h-screen bg-white">
+  const colorOptions = [{
+    name: 'pink',
+    color: 'bg-pink-400',
+    label: 'Pink'
+  }, {
+    name: 'red',
+    color: 'bg-red-400',
+    label: 'Red'
+  }, {
+    name: 'silver',
+    color: 'bg-gray-300',
+    label: 'Silver'
+  }];
+  const versatilityItems = [{
+    title: "Water Bottles",
+    description: "Your name + fav emoji = hydration goals",
+    image: "./images/waterbottels.png"
+  }, {
+    title: "Phone Cases",
+    description: "Match your aesthetic perfectly",
+    image: "./images/phone case.png"
+  }, {
+    title: "Jewelry",
+    description: "Bracelets with your initials or BFF names",
+    image: "./images/jewlery.png"
+  }, {
+    title: "Skateboards",
+    description: "Make your board 100% YOU",
+    image: "./images/skateboard.png"
+  }, {
+    title: "School Supplies",
+    description: "Pencil cases, rulers, scissors—nobody steals them now",
+    image: "./images/school supplies.png"
+  }, {
+    title: "Name Tags",
+    description: "Custom gifts that actually mean something",
+    image: "./images/nametags.png"
+  }, {
+    title: "Picture Frames",
+    description: "Turn photos into keepsakes",
+    image: "./images/picture frames.png"
+  }, {
+    title: "Mirrors",
+    description: "Quote inspo right where you need it",
+    image: "./images/mirror.png"
+  }, {
+    title: "Sunglasses",
+    description: "Personalize everything you wear",
+    image: "./images/sunglasses.png"
+  }, {
+    title: "Notebooks",
+    description: "Journal covers that tell your story",
+    image: "./images/notebook.png"
+  }, {
+    title: "Pet Names",
+    description: "Animal names and pet accessories",
+    image: "./images/animal names.png"
+  }, {
+    title: "Pet Collars",
+    description: "Even Fluffy gets the custom treatment",
+    image: "./images/pet collers.png"
+  }, {
+    title: "Flower Vases",
+    description: "Personalized home decor with names",
+    image: "./images/flower vase with names.png"
+  }, {
+    title: "Cutting Boards",
+    description: "Special gifts like Grandma's cutting board",
+    image: "./images/grandmas cutting board.png"
+  }];
+  const testimonials = [{
+    name: "Mia, 13",
+    text: "So aesthetic!",
+    image: "/images/girl_engraving_1.jpeg",
+    profile: "./images/profile_mia.png"
+  }, {
+    name: "Zara, 10",
+    text: "Finally, a tool made for ME",
+    image: "/images/engraved_items_1.jpeg",
+    profile: "./images/profile_zara.png"
+  }, {
+    name: "Lily, 14",
+    text: "My friends are so jealous lol",
+    image: "/images/engraved_items_2.jpeg",
+    profile: "./images/profile_lily.png"
+  }, {
+    name: "Ava, 12",
+    text: "Best birthday gift ever!",
+    image: "/images/engraved_items_3.jpeg",
+    profile: "./images/profile_ava.png"
+  }];
+  const parentTestimonials = [{
+    name: "Sarah M.",
+    text: "Finally a creative tool my daughter LOVES—she engraves everything!",
+    profile: "./images/profile_sarah.png"
+  }, {
+    name: "Jennifer K.",
+    text: "My daughter went from screens all day to creating actual art. She started a small business!",
+    profile: "./images/profile_jennifer.png"
+  }, {
+    name: "Lisa R.",
+    text: "Safe, educational, and she's so proud of her creations. Best purchase ever!",
+    profile: "./images/profile_lisa.png"
+  }];
+  const faqItems = [{
+    question: "Is it really safe for me to use?",
+    answer: "Yes! GirlEngrave has a safety-lock motor that cuts power if you press too hard. It's certified safe for ages 8+ with adult supervision. If you're still worried, you can always use safety glasses for extra peace of mind."
+  }, {
+    question: "What if I mess up?",
+    answer: "That's what the stencils are for! Plus, our beginner's guide walks you through every step. And the best part? You can always practice on old jars or scrap materials first."
+  }, {
+    question: "Can't I just use stickers or markers?",
+    answer: "You could—but they fade and peel. Engraving is PERMANENT. It won't wash off, peel away, or disappoint you. It's the real deal."
+  }, {
+    question: "What if I get bored?",
+    answer: "That's what the community is for! Every month, we drop new design challenges, stencil packs, and project ideas. Plus, you'll connect with other creators for endless inspo."
+  }, {
+    question: "Is this just for jewelry and water bottles?",
+    answer: "Nope! You can engrave on metal, wood, glass, plastic, leather—pretty much anything. Phone cases, skateboards, sunglasses, room decor... if you own it, you can engrave it."
+  }, {
+    question: "Do I need to buy anything else?",
+    answer: "Nope! Everything you need is in the kit. The pen is rechargeable (USB-C cable included), and you get 20+ bits, stencils, and a guide."
+  }];
+  return <div className="min-h-screen bg-white">
       {/* Christmas Sale Timer */}
       <div className="bg-gradient-to-r from-red-600 to-pink-600 text-white py-3 px-4 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-black/10"></div>
@@ -138,7 +198,9 @@ const Index = () => {
       <section className="relative overflow-hidden bg-gradient-to-br from-purple-100 via-pink-50 to-green-50 py-20">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23e879f9%22%20fill-opacity%3D%220.1%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%224%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Side - Content */}
+            <div className="text-center lg:text-left">
             <Badge className="mb-6 bg-purple-100 text-purple-700 border-purple-200">✨ The First Engraving Pen Made for Girls</Badge>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-600 via-pink-500 to-green-500 bg-clip-text text-transparent">
               Stop Settling for Stickers That Peel
@@ -147,15 +209,10 @@ const Index = () => {
               Finally, a way to make everything you own uniquely, permanently, beautifully <span className="font-semibold text-purple-600">YOURS</span>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Link 
-                to="/order"
-                onClick={() =>
-                  trackLead({
-                    content_name: "Hero CTA",
-                    content_category: "homepage",
-                  })
-                }
-              >
+              <Link to="/order" onClick={() => trackLead({
+                content_name: "Hero CTA",
+                content_category: "homepage"
+              })}>
                 <Button className="btn-primary text-lg px-8 py-4">
                   Get Your GirlEngrave Kit Now
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -182,6 +239,41 @@ const Index = () => {
               <div className="text-center">
                 <div className="text-2xl font-bold text-purple-600">∞</div>
                 <div className="text-sm text-gray-600">Possibilities</div>
+              </div>
+            </div>
+            </div>
+            
+            {/* Right Side - Hero Visuals */}
+            <div className="lg:order-first">
+              {/* Main Hero Video */}
+              <div className="relative mb-6">
+                <div className="aspect-square rounded-2xl overflow-hidden border-4 border-white shadow-2xl">
+                  <video className="w-full h-full object-cover" controls poster="./images/phonecase before and after.png">
+                    <source src="./videos/video 2.mp4" type="video/mp4" />
+                    {/* Fallback for browsers that don't support video */}
+                    <div className="aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl flex items-center justify-center">
+                      <div className="text-center text-purple-700">
+                        <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg">
+                          <svg className="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                          </svg>
+                        </div>
+                        <p className="text-sm font-semibold">Watch: Girl Creates Her First Masterpiece</p>
+                        <p className="text-xs opacity-75">Video not supported in this browser</p>
+                      </div>
+                    </div>
+                  </video>
+                </div>
+              </div>
+              
+              {/* Hero Image Gallery - Before/After Results */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="aspect-square rounded-xl overflow-hidden border-2 border-white shadow-lg">
+                  <img src="./images/phonecase before and after.png" alt="Phone case before and after engraving transformation" className="w-full h-full object-cover" />
+                </div>
+                <div className="aspect-square rounded-xl overflow-hidden border-2 border-white shadow-lg">
+                  <img src="./images/waterbottle before and after.png" alt="Water bottle before and after engraving transformation" className="w-full h-full object-cover" />
+                </div>
               </div>
             </div>
           </div>
@@ -257,32 +349,21 @@ const Index = () => {
             </p>
           </div>
           <div className="masonry-grid max-w-6xl mx-auto">
-            {versatilityItems.map((item, index) => (
-              <Card key={index} className="masonry-item overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+            {versatilityItems.map((item, index) => <Card key={index} className="masonry-item overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
                 <div className="aspect-square overflow-hidden">
-                  <img 
-                    src={item.image} 
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                 </div>
                 <CardContent className="p-4">
                   <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
                   <p className="text-sm text-gray-600">{item.description}</p>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
           <div className="text-center mt-12">
-            <Link 
-              to="/order"
-              onClick={() =>
-                trackLead({
-                  content_name: "Versatility CTA",
-                  content_category: "homepage",
-                })
-              }
-            >
+            <Link to="/order" onClick={() => trackLead({
+            content_name: "Versatility CTA",
+            content_category: "homepage"
+          })}>
               <Button className="btn-primary">
                 Get Your GirlEngrave Kit & Start Creating
               </Button>
@@ -326,11 +407,7 @@ const Index = () => {
               </div>
               <Card className="p-8 bg-white/80 backdrop-blur-sm">
                 <div className="flex items-start gap-4 mb-4">
-                  <img 
-                    src="/images/parent_child_2.jpeg" 
-                    alt="Mom and daughter crafting"
-                    className="w-16 h-16 rounded-full object-cover"
-                  />
+                  <img src="/images/parent_child_2.jpeg" alt="Mom and daughter crafting" className="w-16 h-16 rounded-full object-cover" />
                   <div>
                     <Quote className="w-6 h-6 text-purple-400 mb-2" />
                     <p className="text-gray-700 italic mb-4">
@@ -354,21 +431,20 @@ const Index = () => {
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
-                <img 
-                  src={testimonial.image} 
-                  alt={testimonial.name}
-                  className="w-full aspect-square object-cover"
-                />
+            {testimonials.map((testimonial, index) => <Card key={index} className="relative overflow-hidden group hover:shadow-lg transition-all duration-300">
+                <img src={testimonial.image} alt={testimonial.name} className="w-full aspect-square object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 text-white">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-white bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center">
+                        <span className="text-xs text-purple-700 font-bold">{testimonial.name.charAt(0)}</span>
+                      </div>
+                      <p className="text-sm font-semibold">{testimonial.name}</p>
+                    </div>
                     <p className="font-semibold mb-1">"{testimonial.text}"</p>
-                    <p className="text-sm opacity-90">— {testimonial.name}</p>
                   </div>
                 </div>
-              </Card>
-            ))}
+              </Card>)}
           </div>
           
           <div className="text-center mb-12">
@@ -379,21 +455,36 @@ const Index = () => {
           
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <Card className="p-6 text-center">
-              <Quote className="w-8 h-8 text-purple-400 mx-auto mb-4" />
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-200 to-purple-300 flex items-center justify-center border-2 border-purple-400 mr-3">
+                  <span className="text-purple-700 font-bold">S</span>
+                </div>
+                <Quote className="w-8 h-8 text-purple-400" />
+              </div>
               <p className="text-gray-700 mb-4">
                 "I used to think crafts were boring, but engraving my skateboard made me feel like an actual artist. Now I'm engraving gifts for everyone!"
               </p>
               <p className="font-semibold text-gray-900">— Sophie, 14</p>
             </Card>
             <Card className="p-6 text-center">
-              <Quote className="w-8 h-8 text-pink-400 mx-auto mb-4" />
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-200 to-pink-300 flex items-center justify-center border-2 border-pink-400 mr-3">
+                  <span className="text-pink-700 font-bold">J</span>
+                </div>
+                <Quote className="w-8 h-8 text-pink-400" />
+              </div>
               <p className="text-gray-700 mb-4">
                 "My daughter went from watching screens all day to creating actual art. She even started a small business making custom keychains for her classmates!"
               </p>
-              <p className="font-semibold text-gray-900">— Parent testimonial</p>
+              <p className="font-semibold text-gray-900">— Jennifer K., Mom</p>
             </Card>
             <Card className="p-6 text-center">
-              <Quote className="w-8 h-8 text-green-400 mx-auto mb-4" />
+              <div className="flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center border-2 border-green-400 mr-3">
+                  <span className="text-green-700 font-bold">M</span>
+                </div>
+                <Quote className="w-8 h-8 text-green-400" />
+              </div>
               <p className="text-gray-700 mb-4">
                 "The online community is amazing. I get so many ideas and everyone is so supportive. I've made friends who love crafting as much as I do!"
               </p>
@@ -413,6 +504,14 @@ const Index = () => {
             <p className="text-xl text-gray-700 mb-12 max-w-3xl mx-auto">
               When you get GirlEngrave, you become part of an exclusive community of creators just like you. Share designs, enter monthly challenges, download new stencils, and connect with girls who get it.
             </p>
+            
+            {/* Community Showcase Gallery */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+              
+              
+              
+              
+            </div>
             
             <div className="grid md:grid-cols-2 gap-8 mb-12">
               <div className="space-y-6">
@@ -459,11 +558,7 @@ const Index = () => {
             </h2>
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="order-2 md:order-1">
-                <img 
-                  src="./images/ava image.png"
-                  alt="Ava, founder of GirlEngrave"
-                  className="w-full rounded-2xl shadow-lg"
-                />
+                <img src="./images/ava image.png" alt="Ava, founder of GirlEngrave" className="w-full rounded-2xl shadow-lg" />
               </div>
               <div className="order-1 md:order-2">
                 <h3 className="text-2xl font-semibold mb-6 text-purple-600">Ava's Story</h3>
@@ -502,11 +597,7 @@ const Index = () => {
             
             <div className="grid md:grid-cols-2 gap-12 items-center mb-12">
               <div>
-                <img 
-                  src="/images/engraving_kit_3.jpeg" 
-                  alt="GirlEngrave Kit"
-                  className="w-full rounded-2xl shadow-lg"
-                />
+                <img src="https://static-us-img.skywork.ai/prod/user/head_picture/1997845749193560064_pen charging.png?image_process=quality,q_90/resize,w_1280/format,webp" alt="GirlEngrave Kit" className="w-full rounded-2xl shadow-lg sk-edit-loading h-[488.25px] object-cover" />
               </div>
               <div>
                 <h3 className="text-2xl font-semibold mb-8 text-gray-900">The Kit Breakdown</h3>
@@ -555,20 +646,10 @@ const Index = () => {
             <div className="text-center mb-12">
               <h3 className="text-xl font-semibold mb-6 text-gray-900">Choose Your Color:</h3>
               <div className="flex justify-center gap-4 mb-8">
-                {colorOptions.map((option) => (
-                  <button
-                    key={option.name}
-                    onClick={() => setSelectedColor(option.name)}
-                    className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all duration-300 ${
-                      selectedColor === option.name 
-                        ? 'border-purple-400 bg-purple-50' 
-                        : 'border-gray-200 hover:border-purple-200'
-                    }`}
-                  >
+                {colorOptions.map(option => <button key={option.name} onClick={() => setSelectedColor(option.name)} className={`flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all duration-300 ${selectedColor === option.name ? 'border-purple-400 bg-purple-50' : 'border-gray-200 hover:border-purple-200'}`}>
                     <div className={`w-12 h-12 rounded-full ${option.color} border-2 border-white shadow-md`}></div>
                     <span className="text-sm font-medium text-gray-700">{option.label}</span>
-                  </button>
-                ))}
+                  </button>)}
               </div>
             </div>
             
@@ -628,16 +709,14 @@ const Index = () => {
               Questions? We've Got Answers
             </h2>
             <Accordion type="single" collapsible className="space-y-4">
-              {faqItems.map((item, index) => (
-                <AccordionItem key={index} value={`item-${index}`} className="border border-gray-200 rounded-lg px-6">
+              {faqItems.map((item, index) => <AccordionItem key={index} value={`item-${index}`} className="border border-gray-200 rounded-lg px-6">
                   <AccordionTrigger className="text-left font-semibold text-gray-900 hover:text-purple-600">
                     {item.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-gray-700 pb-4">
                     {item.answer}
                   </AccordionContent>
-                </AccordionItem>
-              ))}
+                </AccordionItem>)}
             </Accordion>
           </div>
         </div>
@@ -679,11 +758,7 @@ const Index = () => {
               Join 10,000+ girls who are engraving their world and making their mark.
             </p>
             <div className="mb-12">
-              <img 
-                src="/images/girl_engraving_1.jpeg" 
-                alt="Girl proudly showing her engraved creation"
-                className="w-64 h-64 rounded-full object-cover mx-auto shadow-2xl border-4 border-white/20"
-              />
+              <img src="/images/girl_engraving_1.jpeg" alt="Girl proudly showing her engraved creation" className="w-64 h-64 rounded-full object-cover mx-auto shadow-2xl border-4 border-white/20" />
             </div>
             <div className="max-w-3xl mx-auto mb-12">
               <p className="text-lg leading-relaxed opacity-90">
@@ -757,8 +832,6 @@ const Index = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default Index;
