@@ -130,7 +130,7 @@ const Order = () => {
                 {/* Demo Video */}
                 <div className="mt-6">
                   <div className="aspect-square rounded-lg overflow-hidden border-2 border-white shadow-lg">
-                    <video className="w-full h-full object-cover" controls poster="./images/waterbottle before and after.png">
+                    <video className="w-full h-full object-cover" autoPlay loop muted playsInline poster="./images/waterbottle before and after.png">
                       <source src="./videos/video 1.mp4" type="video/mp4" />
 
                       {/* Fallback for browsers that don't support video */}

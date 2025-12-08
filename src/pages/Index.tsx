@@ -248,7 +248,7 @@ const Index = () => {
               {/* Main Hero Video */}
               <div className="relative mb-6">
                 <div className="aspect-square rounded-2xl overflow-hidden border-4 border-white shadow-2xl">
-                  <video className="w-full h-full object-cover" controls poster="./images/phonecase before and after.png">
+                  <video className="w-full h-full object-cover" autoPlay loop muted playsInline poster="./images/phonecase before and after.png">
                     <source src="./videos/video 2.mp4" type="video/mp4" />
                     {/* Fallback for browsers that don't support video */}
                     <div className="aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl flex items-center justify-center">
